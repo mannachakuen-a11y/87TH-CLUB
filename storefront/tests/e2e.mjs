@@ -22,7 +22,7 @@ const shot = async (page, name, full = false) => page.screenshot({ path: `${SHOT
 const anon = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 let pg = await anon.newPage();
 await pg.goto(`${BASE}/`);
-check("closed store shown when store mode = closed", await seen(pg.getByText("THE STORE IS CLOSED")));
+check("closed store shown when store mode = closed", await seen(pg.getByText("NEXT DROP TBA")));
 await pg.goto(`${BASE}/shop`);
 check("catalogue route is gated server-side", await seen(pg.getByText("ACCESS CURRENTLY RESTRICTED.")));
 
@@ -91,10 +91,10 @@ await shot(ad, "admin-drop-edit", true);
 pg = await anon.newPage();
 await pg.goto(`${BASE}/`);
 await pg.waitForTimeout(1200);
-check("closed page shows release number", await seen(pg.getByText("GLOBAL RELEASE")) && await pg.locator("h1 .text-signal").innerText() === "001");
-const cities = await pg.locator('section[aria-label="Global release times"] > div').count();
+check("closed page shows release number", await seen(pg.getByText(/RELEASE 001 ·/)));
+const cities = await pg.locator('ul[aria-label="Release time by city"] > li').count();
 check("closed page lists 8 cities", cities === 8, `${cities}`);
-const cityText = await pg.locator('section[aria-label="Global release times"]').innerText();
+const cityText = await pg.locator('ul[aria-label="Release time by city"]').innerText();
 check("time-zone abbreviations correct for date (EST/CET/GMT/EAT/JST/KST/PST)", ["EST", "CET", "GMT", "EAT", "JST", "KST", "PST"].every((z) => cityText.includes(z)));
 check("countdown running", /\d\d/.test(await pg.locator('[role=timer]').innerText()));
 await shot(pg, "closed-store-desktop", true);

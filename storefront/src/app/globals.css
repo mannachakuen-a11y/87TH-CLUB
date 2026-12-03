@@ -7,6 +7,7 @@
   --color-white: #ffffff;      /* Clean White */
   --color-signal: #e31b23;     /* Signal Red — accent only, one red thread */
   --color-sand: #e8c68e;       /* Club Sand — panels */
+  --font-mono: "Courier Prime", "Courier New", Courier, ui-monospace, monospace;
   --color-line: #e3e3df;
   --color-mute: #6f6f6b;
   --color-chip: #ededea;

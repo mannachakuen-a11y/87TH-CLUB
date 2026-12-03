@@ -1,4 +1,5 @@
 import "server-only";
+import crypto from "node:crypto";
 import { db } from "./db";
 import type { City } from "./constants";
 
@@ -28,6 +29,14 @@ export function getSettings(): Settings {
   const rows = db().prepare("SELECT key, value FROM settings").all() as { key: string; value: string }[];
   const out: Record<string, unknown> = {};
   for (const r of rows) out[r.key] = JSON.parse(r.value);
+  // ACCESS_CODE (server env) provides a default password when none is set in Admin.
+  // Must hash exactly like hashAccessCode() in auth.ts.
+  const envCode = process.env.ACCESS_CODE?.trim();
+  if (envCode && !out.access_code_hash) {
+    const secret = process.env.SESSION_SECRET || process.env.ADMIN_PASSWORD || "dev-only-secret-change-me";
+    out.access_code_enabled = true;
+    out.access_code_hash = crypto.createHmac("sha256", secret).update(envCode.toUpperCase()).digest("hex");
+  }
   return out as Settings;
 }
 
