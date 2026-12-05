@@ -40,6 +40,11 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
           <label className="mb-3 flex items-center gap-2"><input type="checkbox" name="announcement_enabled" defaultChecked={s.announcement_enabled} /> Show announcement</label>
           <input name="announcement" defaultValue={s.announcement} className="field" placeholder="e.g. RELEASE 002 — FRIDAY 18:00 EAT" />
         </Card>
+        <Card title="PASSWORD PAGE PHOTO">
+          {s.closed_bg_image && <p className="mb-2 text-[12px]">Current image: <a href={s.closed_bg_image} className="underline" target="_blank">{s.closed_bg_image}</a> <label className="ml-2"><input type="checkbox" name="closed_bg_clear" /> remove</label></p>}
+          <Field label="Photograph (cut-out portrait works best)"><input type="file" name="closed_bg_image" accept="image/jpeg,image/png,image/webp,image/avif" className="text-[12px]" /></Field>
+          <p className="mt-2 text-[11px] text-mute">With a photo the password page uses the grey photographic layout; without one it uses the black layout. A drop&apos;s artwork is used when no photo is set. Only upload images you have the rights to use.</p>
+        </Card>
         <Card title="CAMPAIGN ARTWORK (HOMEPAGE HERO)">
           {s.hero_image && <p className="mb-2 text-[12px]">Current image: <a href={s.hero_image} className="underline" target="_blank">{s.hero_image}</a> <label className="ml-2"><input type="checkbox" name="hero_clear" /> remove</label></p>}
           <Field label="Hero photograph"><input type="file" name="hero_image" accept="image/jpeg,image/png,image/webp,image/avif" className="text-[12px]" /></Field>

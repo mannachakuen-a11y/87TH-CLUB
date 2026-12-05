@@ -22,9 +22,9 @@ const shot = async (page, name, full = false) => page.screenshot({ path: `${SHOT
 const anon = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 let pg = await anon.newPage();
 await pg.goto(`${BASE}/`);
-check("closed store shown when store mode = closed", await seen(pg.getByText("NEXT DROP TBA")));
+check("closed store shown when store mode = closed", await seen(pg.getByLabel("Countdown: next drop to be announced")));
 await pg.goto(`${BASE}/shop`);
-check("catalogue route is gated server-side", await seen(pg.getByText("ACCESS CURRENTLY RESTRICTED.")));
+check("catalogue route is gated server-side", await seen(pg.locator("#access-code")));
 
 // ── 2. admin login + auth protection ──
 const adminCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
@@ -91,7 +91,7 @@ await shot(ad, "admin-drop-edit", true);
 pg = await anon.newPage();
 await pg.goto(`${BASE}/`);
 await pg.waitForTimeout(1200);
-check("closed page shows release number", await seen(pg.getByText(/RELEASE 001 ·/)));
+check("closed page shows release number", await seen(pg.getByText(/Release 001:/)));
 const cities = await pg.locator('ul[aria-label="Release time by city"] > li').count();
 check("closed page lists 8 cities", cities === 8, `${cities}`);
 const cityText = await pg.locator('ul[aria-label="Release time by city"]').innerText();
@@ -108,10 +108,10 @@ const codeCtx = await browser.newContext({ viewport: { width: 1440, height: 900 
 const cp = await codeCtx.newPage();
 await cp.goto(`${BASE}/shop`);
 await cp.fill("#access-code", "nope");
-await cp.click("button:has-text('ENTER')");
+await cp.click("button[aria-label='Enter']");
 check("wrong access code rejected", await seen(cp.getByText("Invalid access code.")));
 await cp.fill("#access-code", "lifeisart");
-await cp.click("button:has-text('ENTER')");
+await cp.click("button[aria-label='Enter']");
 await cp.getByText("EARLY ACCESS GRANTED").waitFor({ timeout: 10000 });
 check("valid access code grants early access", true);
 check("drop products hidden before release even with access code", (await cp.getByText("Test Field Jacket").count()) === 0);

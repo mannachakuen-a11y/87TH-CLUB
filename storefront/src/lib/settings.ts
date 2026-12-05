@@ -14,6 +14,7 @@ export type Settings = {
   announcement_enabled: boolean;
   cities: City[];
   hero_image: string | null;
+  closed_bg_image: string | null;
   hero_video: string | null;
   new_arrivals_days: number;
   low_stock_threshold: number;

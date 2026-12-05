@@ -9,5 +9,5 @@ export default async function PreviewClosed({ params }: { params: Promise<{ id: 
   const d = getDrop((await params).id);
   if (!d) notFound();
   const s = getSettings();
-  return <div className="-m-4 md:-m-8"><ClosedStore preview drop={d} serverTime={Date.now()} cities={s.cities} accessCodeEnabled={s.access_code_enabled} /></div>;
+  return <div className="-m-4 md:-m-8"><ClosedStore preview drop={d} serverTime={Date.now()} cities={s.cities} photo={s.closed_bg_image} /></div>;
 }

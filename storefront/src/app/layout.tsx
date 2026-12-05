@@ -4,6 +4,7 @@ import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/500.css";
 import "@fontsource/poppins/600.css";
 import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource/courier-prime/400.css";
 import "./globals.css";
 
 const site = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";

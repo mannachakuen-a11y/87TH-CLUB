@@ -58,3 +58,64 @@
 .btn-ghost { @apply inline-flex items-center justify-center gap-2 border border-ink px-5 py-3 text-[12px] font-medium tracking-[0.08em] uppercase transition hover:bg-ink hover:text-white; }
 .link-u { @apply underline decoration-1 underline-offset-[3px] hover:decoration-signal; }
 .prose-87 p { @apply mb-3 last:mb-0; }
+
+/* ── Closed-store password page ─────────────────────────────────────────────
+   Desktop is laid out on the 2000×1414 mockup grid: 1 design px = var(--u). */
+.cs { --u: calc(100vw / 760); min-height: 100dvh; display: flex; flex-direction: column; align-items: center; position: relative; overflow: hidden; }
+@media (min-width: 768px) { .cs { --u: calc(100vw / 2000); min-height: max(100dvh, calc(var(--u) * 1414)); } }
+.cs-type { font-family: "Courier Prime", "Courier New", Courier, monospace; font-weight: 400; }
+.cs-sans { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.cs-dark { background: #0a0a0a; color: #fff; }
+.cs-light { background: #a7a7a7; color: #0a0a0a; }
+.cs-light::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2; opacity: .55; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.cs > * { position: relative; z-index: 3; }
+.cs > .cs-photo { position: absolute; z-index: 1; left: 50%; transform: translateX(-50%); bottom: 0; top: calc(var(--u) * 500); width: calc(var(--u) * 820); }
+.cs-mark { width: calc(var(--u) * 125); height: auto; margin-top: calc(var(--u) * 302); }
+.cs-word { height: calc(var(--u) * 27); width: auto; margin-top: calc(var(--u) * 20); }
+.cs-light .cs-mark { width: calc(var(--u) * 115); margin-top: calc(var(--u) * 318); }
+.cs-light .cs-word { height: calc(var(--u) * 26); margin-top: calc(var(--u) * 28); }
+.cs-form { margin-top: calc(var(--u) * 124); width: calc(var(--u) * 700); display: flex; gap: calc(var(--u) * 40); }
+.cs-input { flex: 1; min-width: 0; height: calc(var(--u) * 93); border-radius: calc(var(--u) * 20); padding: 0 calc(var(--u) * 37); background: #80151a; color: #fff;
+  font-size: calc(var(--u) * 25); letter-spacing: .02em; outline: none; }
+.cs-input::placeholder { color: #3b0f11; opacity: 1; }
+.cs-input:focus-visible { box-shadow: 0 0 0 2px #e31b23; }
+.cs-light .cs-input { background: #84141a; }
+.cs-btn { width: calc(var(--u) * 132); height: calc(var(--u) * 93); border: 3px solid #8a8a8a; text-align: left; padding-left: calc(var(--u) * 18); font-size: calc(var(--u) * 25); color: #fff; background: transparent; }
+.cs-light .cs-btn { border-color: #9b9b9b; color: #0a0a0a; }
+.cs-btn:disabled { opacity: .5; }
+.cs-err { margin-top: calc(var(--u) * 14); font-size: calc(var(--u) * 20); color: #e31b23; text-align: center; }
+.cs-nums { margin-top: calc(var(--u) * 119); display: flex; gap: calc(var(--u) * 43); font-size: calc(var(--u) * 22.5); line-height: 1; }
+.cs-nums > :first-child { color: #c9b98a; }
+.cs-light .cs-nums > :first-child { color: inherit; }
+.cs-labels { margin-top: calc(var(--u) * 16); display: flex; gap: calc(var(--u) * 30); font-size: calc(var(--u) * 25); line-height: 1; }
+.cs-pw { margin-top: calc(var(--u) * 53); display: flex; align-items: center; gap: calc(var(--u) * 38); font-size: calc(var(--u) * 24.5); color: #e31b23; cursor: pointer; }
+.cs-pw svg { width: calc(var(--u) * 22); height: calc(var(--u) * 28); }
+.cs-light .cs-pw { color: #2e2e2e; }
+.cs-spacer { flex: 1; }
+.cs-story { width: calc(var(--u) * 985); background: #f2f2f2; color: #1e1e1e; padding: calc(var(--u) * 12) calc(var(--u) * 10); font-size: calc(var(--u) * 22); line-height: 1.27;
+  box-shadow: 0 0 calc(var(--u) * 4) rgba(255,255,255,.35); }
+.cs-foot { align-self: stretch; margin-top: calc(var(--u) * 36); padding: 0 calc(var(--u) * 120) calc(var(--u) * 68); font-size: calc(var(--u) * 22); color: #8e8e8e; }
+.cs-light .cs-foot { margin: 0 calc(var(--u) * 52) 0 calc(var(--u) * 98); padding: calc(var(--u) * 20) 0 calc(var(--u) * 48); border-top: 1px solid rgba(10,10,10,.25);
+  display: flex; justify-content: space-between; align-items: center; color: #0a0a0a; font-size: calc(var(--u) * 15); }
+.cs-foot nav { display: flex; gap: calc(var(--u) * 14); font-size: calc(var(--u) * 15.5); }
+.cs-tag { letter-spacing: .14em; }
+/* Mockup alignment: the brand design sits slightly off-centre. */
+@media (min-width: 768px) {
+  .cs-dark .cs-mark { transform: translateX(calc(var(--u) * -37)); }
+  .cs-dark .cs-word { transform: translateX(calc(var(--u) * -27)); }
+  .cs-dark [role="timer"] { transform: translateX(calc(var(--u) * -33)); }
+  .cs-dark .cs-pw { transform: translateX(calc(var(--u) * -22)); }
+  .cs-light .cs-mark, .cs-light .cs-word { transform: translateX(calc(var(--u) * -20)); }
+  .cs-light .cs-form { transform: translateX(calc(var(--u) * 37)); }
+  .cs-light [role="timer"] { transform: translateX(calc(var(--u) * 5)); }
+  .cs-light .cs-pw { transform: translateX(calc(var(--u) * 45)); }
+  .cs-dark .cs-story { margin-top: 0; transform: translateY(calc(var(--u) * 8)); }
+}
+@media (max-width: 767px) {
+  .cs-story { width: calc(100% - 40px); font-size: 14px; padding: 10px; }
+  .cs-form { width: calc(100% - 40px); }
+  .cs-foot, .cs-light .cs-foot { font-size: 12px; }
+  .cs-foot nav { font-size: 11px; }
+  .cs-light .cs-foot { flex-direction: column; gap: 10px; text-align: center; }
+}

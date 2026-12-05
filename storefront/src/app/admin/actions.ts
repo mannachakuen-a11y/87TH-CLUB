@@ -243,6 +243,9 @@ export async function saveSettingsAction(fd: FormData) {
   const hero = fd.get("hero_image");
   if (hero instanceof File && hero.size) patch.hero_image = await storeUpload(hero, "campaign");
   if (fd.get("hero_clear") === "on") patch.hero_image = null;
+  const closedBg = fd.get("closed_bg_image");
+  if (closedBg instanceof File && closedBg.size) patch.closed_bg_image = await storeUpload(closedBg, "campaign");
+  if (fd.get("closed_bg_clear") === "on") patch.closed_bg_image = null;
   const video = fd.get("hero_video");
   if (video instanceof File && video.size) patch.hero_video = await storeUpload(video, "campaign");
   if (fd.get("video_clear") === "on") patch.hero_video = null;

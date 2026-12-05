@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
   const state = await getStoreState();
   if (!state.access) {
-    return <ClosedStore drop={state.next} serverTime={state.serverTime} cities={getSettings().cities} accessCodeEnabled={state.accessCodeEnabled} />;
+    return <ClosedStore drop={state.next} serverTime={state.serverTime} cities={getSettings().cities} photo={getSettings().closed_bg_image} />;
   }
   const pid = await previewDropId();
   const preview = pid ? getDrop(pid) : undefined;

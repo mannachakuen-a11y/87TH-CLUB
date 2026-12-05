@@ -110,6 +110,7 @@ function migrate(db: Database.Database) {
     announcement_enabled: false,
     cities: DEFAULT_CITIES,
     hero_image: null,
+    closed_bg_image: null,
     hero_video: null,
     new_arrivals_days: 30,
     low_stock_threshold: 2,
