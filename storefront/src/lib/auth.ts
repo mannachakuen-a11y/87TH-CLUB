@@ -30,8 +30,8 @@ export function ensureAdminFromEnv() {
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD;
   if (!email || !password) return;
-  if (password.length < 10) {
-    console.warn("[auth] ADMIN_PASSWORD must be at least 10 characters; admin not seeded.");
+  if (password.length < 8) {
+    console.warn("[auth] ADMIN_PASSWORD must be at least 8 characters; admin not seeded.");
     return;
   }
   const existing = db().prepare("SELECT id, password_hash FROM users WHERE email = ?").get(email) as { id: string; password_hash: string } | undefined;
